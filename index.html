@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXORA</title>
+<meta name="theme-color" content="#070914">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#070914;--card:#12162a;--card2:#1a1f38;--line:#2a3052;--tx:#eef0ff;--mut:#9aa1c7;--v:#8b5cf6;--b:#3b82f6;--t:#2dd4bf;--y:#fbbf24;--r:#fb7185;--g:linear-gradient(135deg,#8b5cf6,#3b82f6 55%,#2dd4bf)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(800px 420px at 100% -5%,#2a1d63 0,transparent 65%),radial-gradient(600px 400px at -10% 40%,#0b3a46 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:"Cairo","Tajawal",system-ui,sans-serif;line-height:1.65;min-height:100vh}
+main{max-width:620px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 110px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header svg{width:44px;height:44px;border-radius:13px}
+header b{font-size:21px;letter-spacing:3px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;direction:ltr;text-align:right}
+header small{color:var(--mut);font-size:12px;display:block;margin-top:-4px}
+header .sp{flex:1}
+h2{font-size:19px;margin:6px 0 10px}h3{font-size:15px;margin-bottom:6px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 8px 26px #0005}
+.hero{background:var(--g);border:0}.hero p{opacity:.92}
+.mut{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:13px;padding:9px 14px;cursor:pointer;font-size:14px}
+button.p{background:var(--g);border:0;font-weight:700;color:#fff}
+button.w{width:100%;margin-top:8px}
+button.x{padding:4px 10px;background:transparent;color:var(--mut)}
+button.on{background:var(--v);border-color:var(--v)}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;width:100%;background:#0b0e1d;color:var(--tx);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:4px 0 8px;font-size:15px}
+label{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.f{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grid .card{margin:0}
+.tile{cursor:pointer;text-align:right}.tile i{font-style:normal;font-size:25px;display:block}
+.num{font-size:26px;font-weight:800}
+.bar{height:9px;background:#0b0e1d;border-radius:9px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--g);border-radius:9px}
+.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input[type=checkbox],.chk input{width:22px;height:22px;margin:0;accent-color:var(--t);flex:none}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.chk{display:flex;gap:10px;padding:7px 0;color:var(--tx);font-size:14px;align-items:flex-start}
+.tag{font-size:11px;border-radius:20px;padding:1px 9px;background:#0b0e1d;border:1px solid var(--line);color:var(--mut)}
+.tag.h{color:var(--r);border-color:var(--r)}.tag.m{color:var(--y);border-color:var(--y)}
+nav{position:fixed;bottom:0;inset-inline:0;background:#0b0e1df2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--mut);font-size:11px;padding:4px 8px;flex:1;max-width:110px}nav button i{display:block;font-style:normal;font-size:21px}
+nav button.on{background:#8b5cf630;color:#fff}
+.ring{width:230px;height:230px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--t) var(--p),#0b0e1d 0)}
+.ring div{width:202px;height:202px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:48px;font-weight:800;direction:ltr}
+.chart{display:flex;align-items:flex-end;gap:7px;height:140px;margin-top:10px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.chart span{display:block;background:var(--g);border-radius:7px 7px 2px 2px;min-height:3px}
+.msg{padding:10px 13px;border-radius:16px;margin-bottom:8px;max-width:88%;white-space:pre-wrap;font-size:14px}.msg.me{background:var(--v);margin-inline-start:auto}.msg.ai{background:var(--card2);border:1px solid var(--line)}
+ul{padding-inline-start:20px;font-size:14px}a{color:var(--t)}
+#toast{position:fixed;top:14px;inset-inline:20px;margin:auto;max-width:480px;background:#222a4d;border:1px solid var(--t);padding:11px 15px;border-radius:14px;display:none;z-index:20;text-align:center}
+#ov{position:fixed;inset:0;background:#070914fa;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 512 512" aria-label="NEXORA"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect width="512" height="512" fill="#171335"/><path d="M156 360V170L340 342V176" fill="none" stroke="url(#lg)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><path d="M340 80 359 131 410 150 359 169 340 220 321 169 270 150 321 131Z" fill="#fde68a"/></svg>
+<div><b>NEXORA</b><small>ابنِ الطريق نحو أهدافك</small></div><span class="sp"></span>
+<button data-go="settings" aria-label="الإعدادات">⚙️</button>
+</header>
+<div id="view"></div>
+</main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="ov"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const toMin=t=>{const[a,b]=String(t||'0:0').split(':').map(Number);return a*60+(b||0)};
+const toT=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const DEF={name:'',key:'',model:'gemini-3.8-flash',goals:[],tasks:[],focus:[],sleep:{bed:'23:00',wake:'06:00',alarm:false,log:{}},apps:'فيسبوك، تيك توك، إنستجرام، يوتيوب',usage:{},reviews:[],chat:[],sent:{}};
+let S=structuredClone(DEF);
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('nexora')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('nexora',JSON.stringify(S))}catch(e){toast('تعذر الحفظ على هذا المتصفح')}};
+let page='home',openGoal=null,tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3800)}
+
+/* ===== المهام ===== */
+const PR={h:'عاجلة',m:'مهمة',l:'عادية'};
+function addTask(o){S.tasks.push(Object.assign({id:uid(),date:iso(),time:'',mins:30,pr:'m',done:false,goal:'',start:false},o))}
+const today=()=>S.tasks.filter(t=>t.date===iso()).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+function syncGoals(){let n=0;S.goals.forEach(g=>{if(g.paused||g.synced===iso()||progress(g)===100)return;g.plan.daily.forEach(d=>{addTask({title:d.title,mins:d.minutes,time:d.time||'',goal:g.id});n++});g.synced=iso()});if(n)save()}
+function reschedule(){let list=today().filter(t=>!t.done);S.tasks.filter(t=>!t.done&&t.date<iso()&&!t.goal).forEach(t=>{t.date=iso();list.push(t)});
+ if(!list.length)return toast('لا توجد مهام معلقة 👏');const rank={h:0,m:1,l:2};list.sort((a,b)=>rank[a.pr]-rank[b.pr]);
+ let c=Math.ceil((nowMin()+10)/5)*5;const end=toMin(S.sleep.bed)<720?1440:toMin(S.sleep.bed)-60;let moved=0;
+ list.forEach(t=>{if(c+t.mins>end){const d=new Date();d.setDate(d.getDate()+1);t.date=iso(d);t.time='';moved++}else{t.time=toT(c);c+=t.mins+10}t.start=false});
+ save();render();toast(moved?`تم الترتيب، و${moved} مهمة انتقلت لغدًا حفاظًا على نومك`:'تم ترتيب يومك حسب الأولوية')}
+const taskRow=t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-done="${t.id}" ${t.done?'checked':''}><div class="f" style="flex:1"><div class="tt">${esc(t.title)}</div><div class="mut">${esc(t.time||'بدون وقت')} · ${+t.mins} دقيقة <span class="tag ${t.pr}">${PR[t.pr]||''}</span>${t.goal?' 🎯':''}</div></div><button class="x" data-focus="${t.id}">▶</button><button class="x" data-del="${t.id}">✕</button></div>`;
+
+/* ===== الأهداف ===== */
+function progress(g){const all=g.plan.phases.flatMap((p,i)=>p.milestones.map((_,j)=>i+'-'+j));return all.length?Math.round(all.filter(k=>g.checks[k]).length/all.length*100):0}
+function localPlan(title,level,mins,weeks){
+ const en=/انجليز|إنجليز|english/i.test(title);const q=Math.max(1,Math.round(weeks/4));
+ const split=a=>a.map(x=>({title:x[0],weeks:q,objective:x[1],milestones:x[2]}));
+ const d=(a)=>a.map((x,i)=>({title:x[0],minutes:Math.max(10,Math.round(mins*x[1])),time:toT(1080+i*Math.round(mins/a.length+10))}));
+ if(en)return{category:'لغات',analysis:`هدف تعلم لغة. المستوى الحالي: ${level||'يحتاج تقييم'}. النجاح يعتمد على الممارسة اليومية في المهارات الأربع.`,requirements:['اختبار تحديد مستوى','دفتر مفردات أو تطبيق بطاقات','وقت يومي ثابت'],strategies:['التكرار المتباعد للمفردات','استماع أعلى قليلًا من مستواك','التحدث بصوت عالٍ وتسجيل نفسك'],resources:[{name:'BBC Learning English',url:'https://www.bbc.co.uk/learningenglish'},{name:'VOA Learning English',url:'https://learningenglish.voanews.com'},{name:'EF SET (اختبار مستوى مجاني)',url:'https://www.efset.org'}],
+ phases:split([['التقييم والأساس','تحديد المستوى وبناء العادة',['عملت اختبار تحديد المستوى','حفظت 200 كلمة','التزمت 14 يومًا']],['بناء المهارات','القواعد الأساسية والفهم',['راجعت الأزمنة الأساسية','فهمت مقطعًا قصيرًا بلا ترجمة','كتبت 10 فقرات']],['الممارسة','التحدث والقراءة بثقة',['تحدثت 3 دقائق متواصلة','قرأت قصة كاملة','أجريت 5 محادثات']],['التقدم','الوصول للمستوى المستهدف',['أعدت اختبار المستوى','تابعت محتوى متقدمًا','كتبت مقالًا من 300 كلمة']]]),
+ daily:d([['استماع إنجليزي',.3],['مفردات وقراءة',.3],['تحدث بصوت عالٍ',.2],['كتابة وقواعد',.2]]),weekly:['مراجعة كلمات الأسبوع','تسجيل صوتي ومقارنته بالأسبوع السابق'],monthly:['اختبار شامل للمهارات الأربع']};
+ return{category:/مشروع|تجار|business/i.test(title)?'مشاريع':'تعليم',analysis:`خطة أساسية لهدف: ${title}. للحصول على خطة مبنية على بحث متخصص أضف مفتاح الذكاء الاصطناعي من الإعدادات.`,requirements:['تعريف نتيجة نهائية قابلة للقياس','جمع مصدرين أو ثلاثة موثوقين','وقت يومي ثابت'],strategies:['ابدأ صغيرًا وزد تدريجيًا','طبّق أكثر مما تشاهد','اختبر نفسك أسبوعيًا'],resources:[],
+ phases:split([['الفهم والتخطيط','معرفة المطلوب بدقة',['كتبت النتيجة النهائية','حددت المهارات المطلوبة','اخترت المصادر']],['الأساسيات','إتقان القواعد',['أنهيت المصدر الأول','طبقت 3 تمارين','لخصت ما تعلمته']],['التطبيق','إنتاج عمل حقيقي',['بدأت مشروعًا صغيرًا','أخذت رأي شخص خبير','أصلحت نقاط الضعف']],['الإتقان','الوصول للهدف',['أنهيت المشروع','قيّمت النتيجة','حددت الهدف التالي']]]),
+ daily:d([['تعلم: '+title,.5],['تطبيق عملي: '+title,.5]]),weekly:['مراجعة المنجز وتحديد العائق الأكبر'],monthly:['تقييم النتيجة مقابل الهدف الأصلي']}}
+const str=(x,n=300)=>String(x??'').slice(0,n);
+const arr=x=>Array.isArray(x)?x:[];
+function cleanPlan(p){const o={category:str(p.category,30)||'عام',analysis:str(p.analysis,1500),requirements:arr(p.requirements).map(x=>str(x)),strategies:arr(p.strategies).map(x=>str(x)),resources:arr(p.resources).map(r=>({name:str(r.name||r),url:str(r.url,600)})),
+ phases:arr(p.phases).map(f=>({title:str(f.title),weeks:+f.weeks||1,objective:str(f.objective),milestones:arr(f.milestones).map(x=>str(x))})),
+ daily:arr(p.daily).slice(0,6).map(d=>({title:str(d.title),minutes:+d.minutes||30,time:/^\d\d:\d\d$/.test(d.time)?d.time:''})),weekly:arr(p.weekly).map(x=>str(x)),monthly:arr(p.monthly).map(x=>str(x))};
+ if(!o.phases.length||!o.daily.length)throw Error('الخطة ناقصة، حاول مرة أخرى');return o}
+
+/* ===== الذكاء الاصطناعي (Gemini) ===== */
+async function ai(prompt,search){
+ if(!S.key)throw Error('أضف مفتاح Gemini من الإعدادات أولًا');
+ const models=[...new Set([S.model,'gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite'].filter(Boolean))];let last='';
+ for(const m of models)for(const s of search?[true,false]:[false]){
+  const body={contents:[{parts:[{text:prompt}]}]};if(s)body.tools=[{google_search:{}}];
+  let r,j;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},body:JSON.stringify(body)});j=await r.json()}catch(e){throw Error('تعذر الاتصال. تأكد من الإنترنت (المعاينة داخل Claude قد تمنع الاتصال)')}
+  if(r.ok){const c=j.candidates?.[0];const text=(c?.content?.parts||[]).map(p=>p.text||'').join('');if(!text){last='رد فارغ';continue}
+   return{text,searched:s,sources:(c.groundingMetadata?.groundingChunks||[]).filter(x=>x.web).map(x=>({name:x.web.title||'مصدر',url:x.web.uri}))}}
+  last=j.error?.message||('خطأ '+r.status);if(r.status===401||r.status===403||/api key/i.test(last))throw Error('المفتاح غير صالح: '+last);
+ }
+ throw Error(last)}
+const parseJSON=t=>JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+const SCHEMA='{"category":"","analysis":"","requirements":[""],"strategies":[""],"resources":[{"name":"","url":""}],"phases":[{"title":"","weeks":2,"objective":"","milestones":[""]}],"daily":[{"title":"","minutes":30,"time":"18:00"}],"weekly":[""],"monthly":[""]}';
+async function aiPlan(title,level,mins,weeks,extra=''){
+ const r=await ai(`أنت مخطط أهداف خبير. ابحث عن أفضل الطرق العلمية والمصادر الموثوقة الحديثة لتحقيق الهدف: "${title}". المستوى الحالي: "${level||'غير محدد'}". الوقت اليومي: ${mins} دقيقة. المدة: ${weeks} أسبوع. النوم من ${S.sleep.bed} إلى ${S.sleep.wake}. ${extra}\nأعد JSON فقط بالعربية بهذا الشكل، 3 إلى 5 مراحل، ومجموع دقائق المهام اليومية لا يتجاوز ${mins}:\n${SCHEMA}`,true);
+ const plan=cleanPlan(parseJSON(r.text));if(r.sources.length)plan.resources=plan.resources.map(x=>({name:x.name,url:''})).concat(r.sources.slice(0,8));
+ plan.source=r.searched?'ذكاء اصطناعي + بحث':'ذكاء اصطناعي بدون بحث مباشر';return plan}
+
+/* ===== التحليلات ===== */
+const days=n=>[...Array(n)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return iso(d)});
+const focusOn=d=>S.focus.filter(f=>f.date===d).reduce((a,f)=>a+f.mins,0);
+function stats(){const w=days(7);const ts=S.tasks.filter(t=>w.includes(t.date));const done=ts.filter(t=>t.done).length;const sl=w.map(d=>S.sleep.log[d]).filter(Boolean);
+ return{total:ts.length,done,rate:ts.length?Math.round(done/ts.length*100):0,focus:w.reduce((a,d)=>a+focusOn(d),0),sleep:sl.length?Math.round(sl.filter(x=>x.ok).length/sl.length*100):null}}
+function advice(){const s=stats(),a=[];if(!s.total)return['ابدأ بإضافة هدف أو مهمة لتظهر التحليلات'];
+ if(s.rate<50)a.push('نسبة الإنجاز أقل من 50%: قلل عدد المهام وابدأ بأهم 3');else if(s.rate>=80)a.push('أداء ممتاز، يمكنك رفع الصعوبة تدريجيًا');else a.push('أداء جيد: ضع أصعب مهمة في أنشط وقت عندك');
+ if(s.focus<120)a.push('ساعات التركيز قليلة: جلسة 25 دقيقة واحدة يوميًا تصنع فرقًا');
+ if(s.sleep!==null&&s.sleep<70)a.push('مواعيد النوم غير منتظمة، وهذا يضعف التركيز والحفظ');
+ const why=S.reviews.slice(-7).map(r=>r.why).filter(Boolean);if(why.length){const c={};why.forEach(x=>c[x]=(c[x]||0)+1);a.push('أكثر سبب للتعثر: '+Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0])}return a}
+
+/* ===== التركيز ===== */
+let F={len:25,end:0,left:1500,run:false,brk:false,task:''},wake;
+async function lock(on){try{if(on)wake=await navigator.wakeLock.request('screen');else{await wake?.release();wake=null}}catch(e){}}
+function focusStart(){audio();F.run=true;F.end=Date.now()+F.left*1000;lock(true);render()}
+function focusStop(){F.run=false;lock(false);render()}
+function focusSet(m,brk){F={len:m,left:m*60,end:0,run:false,brk:!!brk,task:brk?'':F.task};lock(false);render()}
+function focusTick(){if(!F.run)return;F.left=Math.max(0,Math.round((F.end-Date.now())/1000));
+ if(!F.left){beep(3);if(!F.brk){S.focus.push({date:iso(),mins:F.len,task:F.task});save();notify('انتهت جلسة التركيز 🎉','خذ راحة 5 دقائق');focusSet(5,true)}else{notify('انتهت الراحة','جاهز لجلسة جديدة؟');focusSet(25)}return}
+ if(page==='focus'){$('#clock').textContent=clock();$('.ring').style.setProperty('--p',(100-F.left/(F.len*60)*100)+'%')}}
+const clock=()=>String(Math.floor(F.left/60)).padStart(2,'0')+':'+String(F.left%60).padStart(2,'0');
+
+/* ===== صوت وتنبيهات ===== */
+let ac,alarmI;
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function beep(n=1){if(!ac)return;for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=i%2?660:880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.35);o.stop(ac.currentTime+i*.35+.25)}}
+async function notify(t,b){toast(t+' — '+b);try{if(Notification.permission!=='granted')return;const r=await navigator.serviceWorker?.getRegistration();r?r.showNotification(t,{body:b,icon:'icon-192.png',vibrate:[200,100,200]}):new Notification(t,{body:b})}catch(e){}}
+function overlay(h){const o=$('#ov');o.innerHTML=h;o.style.display='flex'}
+const closeOv=()=>{$('#ov').style.display='none';clearInterval(alarmI)};
+function ring(){audio();const a=3+Math.floor(Math.random()*7),b=11+Math.floor(Math.random()*8);overlay(`<div style="font-size:70px">⏰</div><h2>صباح الخير! قم الآن</h2><p>حل المسألة لإيقاف المنبه: <b dir="ltr">${a} × ${b}</b></p><input id="ans" inputmode="numeric" style="max-width:200px;text-align:center"><button class="p" data-act="stopAlarm" data-v="${a*b}">إيقاف</button>`);clearInterval(alarmI);alarmI=setInterval(()=>{beep(4);navigator.vibrate?.([500,200,500])},1600);notify('NEXORA','حان وقت الاستيقاظ')}
+function once(k){k=iso()+k;if(S.sent[k])return false;Object.keys(S.sent).forEach(x=>{if(!x.startsWith(iso()))delete S.sent[x]});S.sent[k]=1;save();return true}
+function tick(){focusTick();const n=nowMin(),bed=toMin(S.sleep.bed);
+ today().forEach(t=>{if(t.done||!t.time)return;const s=toMin(t.time);if(n===s&&once('s'+t.id))notify('بدأ وقت المهمة',t.title);if(n===s+t.mins&&once('e'+t.id))notify('انتهى وقت المهمة',t.title)});
+ if(n===(bed+1320)%1440&&once('wind'))notify('وضع الاستعداد للنوم 🌙','باقي ساعتان: أنهِ الشاشات تدريجيًا');
+ if(n===bed&&once('bed'))notify('موعد النوم','ضع الهاتف بعيدًا');
+ if(S.sleep.alarm&&n===toMin(S.sleep.wake)&&once('alarm'))ring()}
+function ics(){const ev=(t,time,title)=>`BEGIN:VEVENT\r\nUID:${uid()}@nexora\r\nDTSTAMP:${iso().replace(/-/g,'')}T000000\r\nDTSTART:${iso().replace(/-/g,'')}T${time.replace(':','')}00\r\nDURATION:PT10M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:${title}\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:${title}\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+ download('nexora-sleep.ics',`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//NEXORA//AR\r\n${ev('',toT(toMin(S.sleep.bed)-120),'استعد للنوم')}${ev('',S.sleep.bed,'موعد النوم')}${ev('',S.sleep.wake,'استيقظ')}END:VCALENDAR`,'text/calendar')}
+function download(n,d,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type}));a.download=n;a.click()}
+
+/* ===== المساعد ===== */
+function localReply(q){if(/رتب|ترتيب|نظ[ّ]?م/.test(q)){syncGoals();reschedule();return'رتبت مهام اليوم حسب الأولوية. افتح صفحة "يومي".'}
+ if(/حلل|أداء|اداء|تقرير/.test(q)){const s=stats();return`آخر 7 أيام: أنجزت ${s.done} من ${s.total} مهمة (${s.rate}%) وركزت ${s.focus} دقيقة.\n• ${advice().join('\n• ')}`}
+ if(/هدف|تعلم|مشروع|امتحان|مهارة/.test(q)){S.draft=q;page='goals';setTimeout(render);return'فتحت لك محرك الأهداف، راجع البيانات واضغط إنشاء الخطة.'}
+ const m=q.match(/^(?:أضف|اضف|ضيف)\s+(.+)/);if(m){addTask({title:m[1]});return'أضفت المهمة لليوم: '+m[1]}
+ return'بدون مفتاح ذكاء اصطناعي أفهم: "نظم يومي"، "حلل أدائي"، "أضف ..."، "أريد تعلم ...". أضف المفتاح من ⚙️ لفهم أي طلب.'}
+async function send(q){S.chat.push({me:1,t:q});save();render();let a;
+ if(!S.key)a=localReply(q);else try{const r=await ai(`أنت مساعد NEXORA لإدارة الحياة. اليوم ${iso()} والساعة ${toT(nowMin())}. مهام اليوم: ${JSON.stringify(today().map(t=>({title:t.title,time:t.time,done:t.done})))}. إحصاءات الأسبوع: ${JSON.stringify(stats())}. الأهداف: ${S.goals.map(g=>g.title+' '+progress(g)+'%').join('، ')}.\nالمحادثة: ${S.chat.slice(-6).map(c=>(c.me?'المستخدم: ':'أنت: ')+c.t).join('\n')}\nأعد JSON فقط: {"reply":"رد عربي مختصر","tasks":[{"title":"","date":"YYYY-MM-DD","time":"HH:MM","mins":30,"pr":"h|m|l"}]} واجعل tasks فارغة إلا إذا طلب المستخدم إضافة أو تخطيط.`);
+  const j=parseJSON(r.text),ts=arr(j.tasks).slice(0,20);ts.forEach(t=>addTask({title:str(t.title),date:/^\d{4}-\d\d-\d\d$/.test(t.date)?t.date:iso(),time:/^\d\d:\d\d$/.test(t.time)?t.time:'',mins:+t.mins||30,pr:PR[t.pr]?t.pr:'m'}));a=str(j.reply,4000)+(ts.length?`\n\n✅ أضفت ${ts.length} مهمة`:'')}catch(e){a='⚠️ '+e.message}
+ S.chat.push({t:a});S.chat=S.chat.slice(-40);save();if(page==='chat')render()}
+
+/* ===== الشاشات ===== */
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const V={
+home(){const t=today(),d=t.filter(x=>x.done).length,p=t.length?Math.round(d/t.length*100):0,next=t.find(x=>!x.done);
+ return`<div class="card hero"><h2>${new Date().getHours()<12?'صباح الخير':'مساء الخير'} ${esc(S.name)} ✨</h2><p>أنجزت ${d} من ${t.length} مهمة اليوم</p><div class="bar" style="background:#0004"><div style="width:${p}%;background:#fff"></div></div><p>${next?'التالي: '+esc(next.title):t.length?'أحسنت، أنهيت مهام اليوم 👏':'أضف هدفك الأول وابدأ الرحلة'}</p></div>
+ <div class="grid">${[['goals','🎯','محرك الأهداف',S.goals.length+' هدف'],['focus','⏱️','تركيز عميق',focusOn(iso())+' دقيقة اليوم'],['sleep','🌙','النوم الذكي',S.sleep.bed+' ← '+S.sleep.wake],['discipline','🛡️','الانضباط الرقمي','وقت بلا هاتف'],['review','📝','المراجعة','يومية وأسبوعية'],['stats','📊','تحليلاتي',stats().rate+'% هذا الأسبوع']].map(x=>`<div class="card tile" data-go="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><div class="mut">${x[3]}</div></div>`).join('')}</div>
+ <div class="card"><h3>💡 نصيحة NEXORA</h3><div class="mut">${esc(advice()[0])}</div></div>`},
+goals(){const g=S.goals.find(x=>x.id===openGoal);if(g)return goalView(g);const d=S.draft||'';
+ return`<h2>🎯 محرك تحقيق الأهداف</h2><div class="card"><label>ما هدفك؟</label><textarea id="gt" rows="2" placeholder="أريد تعلم اللغة الإنجليزية والوصول لمستوى متقدم">${esc(d)}</textarea><label>مستواك الحالي</label><input id="gl" placeholder="مبتدئ / متوسط ..."><div class="row"><div class="f"><label>دقائق يوميًا</label><input id="gm" type="number" value="60" min="20" max="600"></div><div class="f"><label>المدة بالأسابيع</label><input id="gw" type="number" value="12" min="4" max="104"></div></div><button class="p w" data-act="newGoal">${S.key?'✨ ابحث وأنشئ الخطة':'أنشئ خطة أساسية'}</button></div>
+ ${S.goals.map(g=>`<div class="card tile" data-goal="${g.id}"><div class="row"><b class="f">${esc(g.title)}</b><span class="tag">${esc(g.plan.category)}</span></div><div class="bar"><div style="width:${progress(g)}%"></div></div><div class="mut">${progress(g)}% ${g.paused?'· متوقف':''}</div></div>`).join('')}`},
+planner(){const t=today(),later=S.tasks.filter(x=>x.date>iso()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,15),old=S.tasks.filter(x=>x.date<iso()&&!x.done&&!x.goal);
+ return`<h2>📅 يومي الذكي</h2><div class="card"><input id="tt" placeholder="مهمة جديدة..."><div class="row"><input class="f" id="td" type="date" value="${iso()}"><input class="f" id="tm" type="time"></div><div class="row"><select class="f" id="tp"><option value="h">عاجلة</option><option value="m" selected>مهمة</option><option value="l">عادية</option></select><input class="f" id="tn" type="number" value="30" min="5" aria-label="الدقائق"></div><select id="tg"><option value="">بدون هدف</option>${S.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><button class="p w" data-act="newTask">+ إضافة</button></div>
+ <button class="w" data-act="resched" style="margin-bottom:12px">⚡ تأخرت؟ أعد ترتيب يومي</button><div class="card"><h3>اليوم</h3>${t.map(taskRow).join('')||'<div class="mut">لا مهام بعد</div>'}</div>${old.length?`<div class="card"><h3>متأخرة</h3>${old.map(taskRow).join('')}</div>`:''}${later.length?`<div class="card"><h3>القادمة</h3>${later.map(x=>`<div class="mut">${x.date}</div>`+taskRow(x)).join('')}</div>`:''}`},
+focus(){return`<h2>⏱️ ${F.brk?'استراحة':'تركيز عميق'}</h2><div class="card" style="text-align:center">${F.task?`<b>${esc(F.task)}</b>`:''}<div class="ring" style="--p:${100-F.left/(F.len*60)*100}%"><div id="clock">${clock()}</div></div><div class="row" style="justify-content:center">${[15,25,50,90].map(m=>`<button data-len="${m}" class="${F.len===m?'on':''}">${m} د</button>`).join('')}</div><button class="p w" data-act="${F.run?'pause':'start'}">${F.run?'إيقاف مؤقت':'ابدأ'}</button><button class="w" data-act="reset">إعادة</button></div><div class="card"><div class="num">${focusOn(iso())} دقيقة</div><div class="mut">تركيز اليوم. فعّل "عدم الإزعاج" في هاتفك قبل البدء.</div></div>`},
+sleep(){const l=S.sleep.log[iso()];return`<h2>🌙 النوم الذكي</h2><div class="card"><div class="row"><div class="f"><label>النوم</label><input type="time" id="sb" value="${S.sleep.bed}"></div><div class="f"><label>الاستيقاظ</label><input type="time" id="sw" value="${S.sleep.wake}"></div></div><label class="chk"><input type="checkbox" id="sa" ${S.sleep.alarm?'checked':''}>منبه بمسألة حسابية (والتطبيق مفتوح على الشاحن)</label><button class="p w" data-act="saveSleep">حفظ</button><button class="w" data-act="ics">📆 تنبيهات يومية في تقويم الهاتف</button><button class="w" data-act="testAlarm">🔔 جرّب المنبه</button></div>
+ <div class="card"><h3>الاستعداد للنوم يبدأ ${toT(toMin(S.sleep.bed)-120)}</h3>${list(['خفف الإضاءة والشاشات','جهّز مهام الغد','اشحن الهاتف بعيدًا عن السرير'])}<h3 style="margin-top:10px">الوضع الصباحي</h3>${list(['لا سوشيال ميديا أول 30 دقيقة','اشرب ماء وتحرك','ابدأ بأهم مهمة'])}</div>
+ <div class="card"><h3>هل التزمت بموعد النوم أمس؟</h3><div class="row"><button class="f ${l?.ok===true?'on':''}" data-slept="1">نعم</button><button class="f ${l?.ok===false?'on':''}" data-slept="0">لا</button></div></div>`},
+discipline(){const apps=S.apps.split(/[،,]/).map(x=>x.trim()).filter(Boolean),u=S.usage[iso()]||{};return`<h2>🛡️ الانضباط الرقمي</h2><div class="card"><h3>وضع "بلا هاتف"</h3><div class="row">${[30,60,120].map(m=>`<button class="f" data-free="${m}">${m} دقيقة</button>`).join('')}</div></div>
+ <div class="card"><h3>تطبيقاتي المشتتة</h3><input id="ap" value="${esc(S.apps)}"><div class="mut">سجّل دقائق استخدامك اليوم (من "الرفاهية الرقمية" أو "مدة استخدام الجهاز")</div>${apps.map(a=>`<div class="row"><span class="f">${esc(a)}</span><input style="width:100px" type="number" min="0" data-use="${esc(a)}" value="${+u[a]||''}"></div>`).join('')}<div class="num">${Object.values(u).reduce((a,b)=>a+b,0)} دقيقة</div><button class="p w" data-act="saveApps">حفظ</button></div>
+ <div class="card"><h3>الحظر الفعلي</h3><div class="mut">تطبيق الويب لا يستطيع حظر تطبيقات أخرى. اضبط الحظر من إعدادات الهاتف: أندرويد ← الرفاهية الرقمية ← وضع التركيز. آيفون ← مدة استخدام الجهاز ← وقت التوقف. واترك المكالمات الضرورية مسموحة.</div></div>`},
+review(){const s=stats();return`<h2>📝 المراجعة والتقييم</h2><div class="card"><label>ماذا أنجزت اليوم؟</label><textarea id="r1" rows="2"></textarea><label>ما الذي عطلك؟</label><select id="r2"><option value="">لا شيء</option>${['تشتت الهاتف','قلة النوم','مهام كثيرة','تأجيل','ظروف طارئة','صعوبة المهمة'].map(x=>`<option>${x}</option>`).join('')}</select><label>درجة يومك من 10</label><input id="r3" type="number" min="1" max="10" value="7"><button class="p w" data-act="saveReview">حفظ المراجعة</button></div>
+ <div class="card"><h3>تقرير الأسبوع</h3><p>${s.done}/${s.total} مهمة · ${s.focus} دقيقة تركيز</p>${list(advice())}</div>${S.reviews.slice(-10).reverse().map(r=>`<div class="card"><div class="row"><b class="f">${r.date}</b><span class="tag">${+r.score}/10</span></div><div>${esc(r.text)}</div><div class="mut">${esc(r.why)}</div></div>`).join('')}`},
+stats(){const s=stats(),w=days(7),max=Math.max(60,...w.map(focusOn)),m=days(30);const cats={};S.goals.forEach(g=>(cats[g.plan.category]=cats[g.plan.category]||[]).push(progress(g)));
+ return`<h2>📊 التحليلات الشخصية</h2><div class="grid">${[[s.rate+'%','إنجاز الأسبوع'],[(s.focus/60).toFixed(1),'ساعات تركيز'],[s.sleep===null?'—':s.sleep+'%','انتظام النوم'],[m.reduce((a,d)=>a+S.tasks.filter(t=>t.date===d&&t.done).length,0),'مهام في 30 يوم']].map(x=>`<div class="card"><div class="num">${x[0]}</div><div class="mut">${x[1]}</div></div>`).join('')}</div>
+ <div class="card"><h3>دقائق التركيز، آخر 7 أيام</h3><div class="chart" dir="ltr">${w.map(d=>`<div>${focusOn(d)}<span style="height:${focusOn(d)/max*80}%"></span>${d.slice(8)}</div>`).join('')}</div></div>
+ <div class="card"><h3>التقدم حسب المجال</h3>${Object.entries(cats).map(([k,v])=>{const a=Math.round(v.reduce((x,y)=>x+y)/v.length);return`<div>${esc(k)} ${a}%</div><div class="bar"><div style="width:${a}%"></div></div>`}).join('')||'<div class="mut">أضف هدفًا أولًا</div>'}</div>`},
+chat(){return`<h2>🤖 المساعد الشخصي</h2><div class="row" style="margin-bottom:10px">${['نظّم يومي','حلل أدائي هذا الأسبوع','لدي امتحان بعد شهر'].map(x=>`<button data-say="${x}">${x}</button>`).join('')}</div>${S.chat.map(c=>`<div class="msg ${c.me?'me':'ai'}">${esc(c.t)}</div>`).join('')||'<div class="msg ai">أهلًا! أنا مساعد NEXORA. قل لي ماذا تريد.</div>'}<div class="row"><input class="f" id="q" placeholder="اكتب طلبك..."><button class="p" data-act="ask">إرسال</button></div>`},
+settings(){return`<h2>⚙️ الإعدادات</h2><div class="card"><label>اسمك</label><input id="nm" value="${esc(S.name)}"><label>مفتاح Gemini API (يُحفظ على جهازك فقط)</label><input id="ky" type="password" value="${esc(S.key)}" autocomplete="off"><label>اسم النموذج</label><input id="md" dir="ltr" value="${esc(S.model)}"><div class="mut">احصل على المفتاح من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. لا تشاركه مع أحد.</div><button class="p w" data-act="saveSet">حفظ</button><button class="w" data-act="testKey">اختبار المفتاح</button></div>
+ <div class="card"><button class="w" data-act="perm">🔔 تفعيل الإشعارات</button><button class="w" data-act="backup">⬇️ نسخة احتياطية</button><label>استعادة نسخة</label><input type="file" id="imp" accept=".json"><button class="w" data-act="wipe">🗑️ مسح كل البيانات</button></div>`}
+};
+function goalView(g){const p=g.plan;return`<button data-act="back">→ كل الأهداف</button><div class="card hero" style="margin-top:10px"><h2>${esc(g.title)}</h2><div class="bar" style="background:#0004"><div style="width:${progress(g)}%;background:#fff"></div></div>${progress(g)}% · ${esc(p.source||'خطة أساسية')}</div>
+ <div class="card"><h3>تحليل الهدف</h3><p>${esc(p.analysis)}</p></div><div class="card"><h3>المتطلبات</h3>${list(p.requirements)}<h3>أفضل الاستراتيجيات</h3>${list(p.strategies)}</div>
+ ${p.phases.map((f,i)=>`<div class="card"><h3>المرحلة ${i+1}: ${esc(f.title)} <span class="tag">${+f.weeks} أسبوع</span></h3><div class="mut">${esc(f.objective)}</div>${f.milestones.map((m,j)=>`<label class="chk"><input type="checkbox" data-ms="${i}-${j}" ${g.checks[i+'-'+j]?'checked':''}>${esc(m)}</label>`).join('')}</div>`).join('')}
+ <div class="card"><h3>الجدول اليومي</h3>${list(p.daily.map(d=>`${d.time} ${d.title} (${d.minutes} د)`))}<h3>أسبوعيًا</h3>${list(p.weekly)}<h3>شهريًا</h3>${list(p.monthly)}</div>
+ ${p.resources.length?`<div class="card"><h3>المصادر</h3><ul>${p.resources.map(r=>`<li>${/^https?:\/\//.test(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</li>`).join('')}</ul></div>`:''}
+ <div class="card"><h3>الاختبار الشهري والمتابعة</h3><div class="row"><input class="f" id="sc" type="number" min="0" max="100" placeholder="نتيجتك من 100"><button data-act="score">سجّل</button></div><div class="mut">${g.scores.map(s=>s.date+': '+s.v).join(' | ')}</div><label>ما نقاط ضعفك؟</label><input id="wk"><button class="p w" data-act="adapt">🔁 عدّل الخطة حسب نتائجي</button><button class="w" data-act="pause2">${g.paused?'استئناف':'إيقاف مؤقت'}</button><button class="w" data-act="delGoal">حذف الهدف</button></div>`}
+function render(){$('#view').innerHTML=V[page]();$('#nav').innerHTML=[['home','🏠','الرئيسية'],['goals','🎯','أهدافي'],['planner','📅','يومي'],['focus','⏱️','تركيز'],['chat','🤖','المساعد']].map(x=>`<button data-go="${x[0]}" class="${page===x[0]?'on':''}"><i>${x[1]}</i>${x[2]}</button>`).join('')}
+
+/* ===== الأحداث ===== */
+const val=id=>$('#'+id)?.value.trim()||'';
+function sure(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';return false}
+const cur=()=>S.goals.find(g=>g.id===openGoal);
+async function busy(b,fn){const t=b.textContent;b.disabled=true;b.textContent='⏳ جارٍ العمل...';try{await fn()}catch(e){toast(e.message)}b.disabled=false;b.textContent=t}
+const A={
+newGoal:b=>busy(b,async()=>{const t=val('gt');if(!t)return toast('اكتب هدفك أولًا');const l=val('gl'),m=Math.min(600,Math.max(20,+val('gm')||60)),w=Math.min(104,Math.max(4,+val('gw')||12));const plan=S.key?await aiPlan(t,l,m,w):cleanPlan(localPlan(t,l,m,w));const g={id:uid(),title:t,level:l,mins:m,weeks:w,plan,checks:{},scores:[]};S.goals.unshift(g);delete S.draft;openGoal=g.id;syncGoals();save();render();toast('الخطة جاهزة، ومهام اليوم أضيفت لجدولك')}),
+adapt:b=>busy(b,async()=>{const g=cur(),w=val('wk');const info=`النتائج: ${JSON.stringify(g.scores)}. التقدم ${progress(g)}%. إنجاز الأسبوع ${stats().rate}%. نقاط الضعف: ${w}. عدّل الخطة السابقة وفقًا لذلك.`;
+ if(S.key){g.plan=await aiPlan(g.title,g.level,g.mins,g.weeks,info);g.checks={}}else{const last=g.scores.at(-1)?.v,f=stats().rate<50||last<50?.75:last>=85?1.2:1;g.plan.daily.forEach(d=>d.minutes=Math.max(10,Math.round(d.minutes*f)));if(w){g.plan.daily=g.plan.daily.filter(d=>!d.title.startsWith('علاج ضعف'));g.plan.daily.push({title:'علاج ضعف: '+w,minutes:15,time:''})}}
+ S.tasks=S.tasks.filter(t=>!(t.goal===g.id&&t.date===iso()&&!t.done));g.synced='';syncGoals();save();render();toast('تم تعديل الخطة')}),
+back(){openGoal=null;render()},
+score(){const v=val('sc');if(v==='')return;cur().scores.push({date:iso(),v:Math.min(100,Math.max(0,+v))});save();render()},
+pause2(){const g=cur();g.paused=!g.paused;save();render()},
+delGoal(b){if(!sure(b))return;S.tasks=S.tasks.filter(t=>t.goal!==openGoal);S.goals=S.goals.filter(g=>g.id!==openGoal);openGoal=null;save();render()},
+newTask(){if(!val('tt'))return toast('اكتب المهمة');addTask({title:val('tt'),date:val('td')||iso(),time:val('tm'),pr:val('tp'),mins:+val('tn')||30,goal:val('tg')});save();render()},
+resched:reschedule,start:focusStart,pause:focusStop,reset(){focusSet(F.len,F.brk)},
+saveSleep(){S.sleep.bed=val('sb')||'23:00';S.sleep.wake=val('sw')||'06:00';S.sleep.alarm=$('#sa').checked;audio();if(S.sleep.alarm)lock(true);save();render();toast('تم الحفظ')},
+ics,testAlarm:ring,
+stopAlarm(b){if(+val('ans')===+b.dataset.v)closeOv();else toast('إجابة خاطئة 😄')},
+saveApps(){const u={};document.querySelectorAll('[data-use]').forEach(i=>{if(+i.value>0)u[i.dataset.use]=+i.value});S.usage[iso()]=u;S.apps=val('ap');save();render();toast('تم الحفظ')},
+endFree(){closeOv();lock(false)},
+saveReview(){S.reviews.push({date:iso(),text:val('r1'),why:val('r2'),score:Math.min(10,Math.max(1,+val('r3')||5))});save();render();toast('أحسنت، تم حفظ المراجعة')},
+ask(){const q=val('q');if(q)send(q)},
+saveSet(){S.name=val('nm');S.key=val('ky');S.model=val('md');save();toast('تم الحفظ')},
+testKey:b=>busy(b,async()=>{A.saveSet();await ai('قل: تم');toast('المفتاح يعمل ✅')}),
+async perm(){try{toast(await Notification.requestPermission()==='granted'?'الإشعارات مفعلة':'لم يتم السماح')}catch(e){toast('الإشعارات غير مدعومة هنا')}},
+backup(){download('nexora-backup.json',JSON.stringify({...S,key:''}),'application/json')},
+wipe(b){if(sure(b)){S=structuredClone(DEF);save();render()}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go],[data-goal]');if(!b)return;const d=b.dataset;
+ if(d.go){page=d.go;openGoal=null;render();scrollTo(0,0)}else if(d.goal){openGoal=d.goal;render();scrollTo(0,0)}else if(d.act)A[d.act](b);
+ else if(d.del){S.tasks=S.tasks.filter(t=>t.id!==d.del);save();render()}
+ else if(d.focus){F.task=S.tasks.find(t=>t.id===d.focus).title;page='focus';render()}
+ else if(d.len){F.task=F.task||'';focusSet(+d.len)}
+ else if(d.slept){S.sleep.log[iso()]={ok:d.slept==='1'};save();render()}
+ else if(d.say)send(d.say);
+ else if(d.free){const end=Date.now()+d.free*6e4;lock(true);const draw=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));overlay(`<div style="font-size:60px">📵</div><h2>ضع الهاتف جانبًا</h2><div class="num" dir="ltr">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</div><button data-act="endFree">خروج للضرورة</button>`);if(!s){closeOv();beep(3);toast('أنهيت الفترة بنجاح 💪')}};closeOv();draw();alarmI=setInterval(draw,1000)}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.done){S.tasks.find(x=>x.id===d.done).done=t.checked;save();render()}
+ else if(d.ms){cur().checks[d.ms]=t.checked;save();render()}
+ else if(t.id==='imp'&&t.files[0])t.files[0].text().then(x=>{const j=JSON.parse(x);if(!Array.isArray(j.tasks)||!Array.isArray(j.goals))throw 0;const k=S.key;S=Object.assign(structuredClone(DEF),j,{key:k});S.goals.forEach(g=>{g.id=String(g.id).replace(/\W/g,'');g.plan=cleanPlan(g.plan)});S.tasks.forEach(a=>{a.id=String(a.id).replace(/\W/g,'');a.date=/^\d{4}-\d\d-\d\d$/.test(a.date)?a.date:iso();a.pr=PR[a.pr]?a.pr:'m'});S.reviews.forEach(r=>r.date=esc(r.date));save();render();toast('تمت الاستعادة')}).catch(()=>toast('ملف غير صالح'))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q')A.ask()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(F.run)lock(true);syncGoals();tick()}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+syncGoals();render();setInterval(tick,1000);
+</script>
+</body>
+</html>
